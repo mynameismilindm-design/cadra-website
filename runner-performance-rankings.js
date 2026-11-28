@@ -32,7 +32,7 @@ async function getRows(ctx,metric,scope,profile){
   const pb=pbCategories.has(metric);
   const table=overall[metric]?'rankings':pb?'personal_bests':'races';
   const col=overall[metric] || (pb?'time_secs':sprints[metric]?'duration_secs':metric==='pace'?'pace_sec_per_km':'elevation_gain_m');
-  let q=ctx.client.from(table).select('user_id,'+col+',profiles!inner(username)').gt(col,0);
+  let q=ctx.client.from(table).select('user_id,'+col+',profiles:runner_cards!inner(username)').gt(col,0);
   if(pb)q=q.eq('category',metric);
   if(sprints[metric])q=q.gte('distance_km',sprints[metric][0]).lte('distance_km',sprints[metric][1]);
   if(metric==='pace')q=q.gte('distance_km',1).gt(col,120).lt(col,1200);

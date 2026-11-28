@@ -186,14 +186,14 @@
     });};holder.append(toggle,form,note);parent.append(holder);
   }
   async function feed(s, host) {
-    const fields='id,user_id,action_type,highlight_value,badge_text,reactions_count,comments_count,race_id,created_at,profiles!community_feed_user_id_fkey(id,username,display_name,ghost_mode,private_profile,is_private),races!community_feed_race_id_fkey(id,title,description,distance_km,duration_secs,pace_sec_per_km)';
+    const fields='id,user_id,action_type,highlight_value,badge_text,reactions_count,comments_count,race_id,created_at,races!community_feed_race_id_fkey(id,title,description,distance_km,duration_secs,pace_sec_per_km)';
     const list=block('cs-feed'), heading=block('cs-heading',title('Community feed'),button('Find runners',()=>s.navigate('people'), 'cs-text'));
     const note=status();let offset=0;
     const more=button('Show earlier posts',()=>s.run(more,note,load));
     async function load(){
       let query=s.client.from('community_feed').select(fields).order('created_at',{ascending:false}).order('id',{ascending:false});
       if(s.params.postId) query=query.eq('id',s.params.postId);
-      const rows=await checked(query.range(offset,offset+PAGE-1));
+      const rows=await checked(window.CadraProfileCards.attach(s.client,await query.range(offset,offset+PAGE-1)));
       if(!s.live())return;
       const posts=rows.filter(p=>p.profiles && (p.user_id===s.user.id || !(p.profiles.ghost_mode||p.profiles.private_profile||p.profiles.is_private)) && (!p.race_id || p.races));
       const likes=posts.length ? await checked(s.client.rpc('get_my_feed_likes',{p_feed_item_ids:posts.map(x=>x.id)})) : [];
@@ -504,8 +504,8 @@
   async function thread(s,host) {
     let name=s.params.username;
     if(!name && s.params.userId){
-      const profile=await checked(s.client.from('profiles').select('username').eq('id',s.params.userId).maybeSingle());
-      name=profile?.username;
+      const cards=await checked(window.CadraProfileCards.read(s.client,[s.params.userId]));
+      name=cards?.[0]?.username;
     }
     if(!s.live())return;
     const peer=name?await checked(s.client.rpc('get_user_profile',{p_username:name})):null;

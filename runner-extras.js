@@ -235,7 +235,7 @@
         .not('type','like','race*').not('type','like','ghost*')
         .or('scheduled_for.is.null,scheduled_for.lte.'+new Date().toISOString()).order('updated_at',{ascending:false,nullsFirst:false}).order('id',{ascending:false}).range(start,start+29));
       const senders=[...new Set(notices.map(n=>n.sender_id).filter(Boolean))];
-      const people=senders.length?await read(s.client.from('profiles').select('id,username,display_name').in('id',senders)):[];
+      const people=await read(window.CadraProfileCards.read(s.client,senders));
       const byId=new Map(people.map(p=>[p.id,p]));
       return notices.map(n=>({...n,sender:byId.get(n.sender_id)}));
     }

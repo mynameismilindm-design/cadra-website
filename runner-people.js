@@ -216,9 +216,10 @@
         return rows.map(row=>({...row,follow_status:statusById.get(row.id)||'none'}));
       }
       if(section==='sent'){
-        let request = client.from('follows').select('following_id,runner:profiles!follows_following_id_fkey(id,username,display_name,avatar_url)').eq('follower_id',user.id).eq('status','pending').order('following_id').limit(pageSize);
+        let request = client.from('follows').select('following_id').eq('follower_id',user.id).eq('status','pending').order('following_id').limit(pageSize);
         if(previous)request=request.gt('following_id',previous.id);
-        return resultOf(await request).map(edge=>({...edge.runner,id:edge.following_id,follow_status:'pending'}));
+        const response=await window.CadraProfileCards.attach(client,await request,{idKey:'following_id',field:'runner'});
+        return resultOf(response).map(edge=>({...edge.runner,id:edge.following_id,follow_status:'pending'}));
       }
       const listName = {followers:'get_followers',following:'get_following',requests:'get_my_follow_requests',blocked:'get_my_blocks'}[section];
       if(section==='followers' || section==='following')args.p_username=listOwner||await ownerUsername();
@@ -353,7 +354,7 @@
       heading.append(button('← Back to runners',()=>listPage(currentTab),'cp-back'));
       say('Loading runner…');
       try{
-        if(!username && id)username = resultOf(await client.from('profiles').select('username').eq('id',id).maybeSingle())?.username;
+        if(!username && id)username = resultOf(await window.CadraProfileCards.read(client,[id]))?.[0]?.username;
         if(!active(token))return;
         const person = username ? await rpc('get_user_profile',{p_username:username}) : null;
         if(!active(token))return;
