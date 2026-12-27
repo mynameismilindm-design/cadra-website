@@ -1,85 +1,89 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101912">
-  <meta name="description" content="Race a runner anywhere in the world, join a city start line, or chase a past performance. Explore Cadra’s running modes and new training tools.">
-  <meta property="og:title" content="Cadra Running — Local roads. Global rivals.">
-  <meta property="og:description" content="Meet the runner on the other side of your 5K. Try a Duo race, explore city runs and get to know your splits.">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://cadrarunning.com/">
-  <meta property="og:url" content="https://cadrarunning.com/">
-  <meta property="og:image" content="https://cadrarunning.com/assets/cadra-icon.png">
-  <meta property="og:image:alt" content="Cadra Running">
-  <title>Cadra Running — Local roads. Global rivals.</title>
-  <link rel="icon" href="assets/cadra-icon.png">
-  <link rel="preload" href="assets/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="iphone.css">
-  <link rel="stylesheet" href="race.css">
-  <link rel="stylesheet" href="modes.css">
-  <link rel="stylesheet" href="analysis.css">
-  <script src="race.js" defer></script>
-  <script src="modes.js" defer></script>
-  <script src="analysis.js" defer></script>
-  <link rel="stylesheet" href="race-card.css">
-  <script src="race-card-art.js" defer></script>
-  <script src="race-card.js" defer></script>
-  <script src="site.js" defer></script>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101012">
+<title>Cadra Running — Race anyone, anywhere</title>
+<meta name="description" content="Race a friend live on separate routes, chase your previous 5K, track your pace and join a local running club with Cadra.">
+<meta property="og:title" content="Cadra Running — Race anyone, anywhere">
+<meta property="og:description" content="Run a live Duo, chase a Ghost or find a club in your city."><meta property="og:type" content="website">
+<meta property="og:image" content="https://cadrarunning.com/neon/pace.webp"><meta property="og:image:alt" content="Cadra Running">
+<meta property="og:url" content="https://cadrarunning.com/"><link rel="canonical" href="https://cadrarunning.com/">
+<link rel="icon" href="assets/cadra-icon.png"><link rel="stylesheet" href="neon/home.css"><script src="neon/home.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="north" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
-    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
-    <symbol id="split" viewBox="0 0 24 24"><path d="M12 21v-5c0-5-6-5-6-10V3m12 0v3c0 5-6 5-6 10M3 6l3-3 3 3m6 0 3-3 3 3"/></symbol>
-    <symbol id="trend" viewBox="0 0 24 24"><path d="m2 17 6-6 4 4 9-10m-7 0h7v7"/></symbol>
-    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18m-14 4h3m3 0h3"/></symbol>
-    <symbol id="playmark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.2 2.6 14.1 12 3.2 21.4a2.1 2.1 0 0 1-.2-.9v-17q0-.5.2-.9Zm1.4-1.1 11 9.4 3.3-2.9L5.5 1.6q-.5-.2-.9-.1Zm15.8 7.3-3.6 3.2 3.6 3.1 1.7-1c1.5-.9 1.5-3.3 0-4.1Zm-4.8 4.4-11 9.3q.5.1 1-.1L19 16Z"/></symbol>
-  </svg>
-  <div class="opening">
-    <header class="mast shell">
-      <a href="#top" class="brand-link" aria-label="Cadra home"><span class="brand-word"><img src="assets/cadra-wordmark.png" alt="Cadra" width="2172" height="724"></span></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
-      <nav class="mast-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#duo">Duo racing</a><a href="#modes">Run modes</a><a href="#training">Training lab</a><a href="#clubs">Clubs</a>
-      </nav>
-      <a class="mast-cta" href="runner.html">Runner Studio <svg class="ui-icon"><use href="#north"/></svg></a>
-    </header>
-  </div>
-  <main id="main">
-    <section class="opening hero" id="duo" aria-labelledby="hero-title">
-      <div class="shell intro-grid">
-        <div class="intro-copy">
-          <p class="eyeline light-eye"><span class="speed-mark" aria-hidden="true"><i></i><i></i><i></i></span>Worldwide Duo racing</p>
-          <h1 id="hero-title">Local roads.<br><em>Global rivals.</em></h1>
-          <p class="hero-text">Your usual loop could be someone else’s race day. Match with a runner anywhere in the world and watch the gap change, metre by metre.</p>
-          <div class="hero-actions">
-            <a class="pill accent" href="https://play.google.com/store/apps/details?id=com.velocitylive.myapp"><svg class="ui-icon"><use href="#playmark"/></svg>Get Cadra on Google Play</a>
-            <a class="plain-link" href="#race-card">Make a race card <svg class="ui-icon"><use href="#down"/></svg></a>
-          </div>
-          <a class="iphone-note" href="#iphone-release-title">On iPhone? <span>Coming soon to the App Store ↘</span></a>
-        </div>
-        <div class="broadcast"><cadra-race><p class="fallback">Duo race demo · Bengaluru and London · 5 km. Each runner follows their own route while both see distance, pace and gap.</p></cadra-race></div>
-      </div>
-      <div class="shell formats"><div class="format-title"><svg class="ui-icon"><use href="#flag"/></svg> Choose your race</div><div><span>Distance</span><b>5K <i>/</i> 10K <i>/</i> Half marathon</b></div><div><span>Time</span><b>30 <i>/</i> 60 <i>/</i> 90 min</b></div></div>
-    </section>
-
-    <section id="modes" class="shell modes-section block" aria-labelledby="modes-title">
-      <div class="section-heading"><div><p class="eyeline"><span class="dash"></span> Run modes</p><h2 id="modes-title">Pick your start<span>.</span></h2></div><p>Line up with your city, chase a time already on the board, or give today’s solo run a plan.</p></div>
-      <cadra-modes><div class="fallback">Join a scheduled Community Run in your city, race a saved run as a ghost, or choose a structured solo session.</div></cadra-modes>
-    </section>
-
-    <section id="race-card" class="invitation" aria-labelledby="card-title">
-      <div class="shell invitation-layout">
-        <div class="invitation-copy">
-          <p class="eyeline"><span class="dash"></span> Duo race cards</p>
-          <h2 id="card-title">Call out<br><em>a rival.</em></h2>
-          <p class="invitation-intro">Pick two cities and a distance. Send the poster to a friend, then meet for a Duo race in Cadra.</p>
-          <form id="card-form">
+<body id="top" class="v01">
+<a class="skip" href="#main">Skip to content</a><svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="north" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol><symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol><symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol><symbol id="shop" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M4 1.6a2 2 0 0 0-.4 1.3V21c0 .5.1.9.4 1.3L14.3 12zm1.4-.7 10 10L18.3 8 6.8 1.4C6.3 1.1 5.9.9 5.4.9zm0 22.2c.6 0 1.1-.2 1.5-.5L18.3 16l-2.9-2.9zm11.1-11.1 3.1 3.2 2.5-1.5c1.5-.9 1.5-2.5 0-3.4l-2.5-1.5z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M10 2h4M12 5V2m0 11.5 3-4m3-2L20 5"/></symbol><symbol id="race" viewBox="0 0 24 24"><path d="M5 21V4l5-1 5 2 5-1v10l-5 1-5-2-5 1"/></symbol><symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1m-1-16a3.5 3.5 0 0 1 0 7m2 3q5 1 5 6"/></symbol><symbol id="location" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol></svg>
+<header class="mast"><div class="wrap row">
+<a class="brand" href="#top" aria-label="Cadra home"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cadra" width="205" height="30.173160173160174" viewBox="0 0 231 34"><path fill="currentColor" d="M12 33C2 33-3 27 4 19L17 6Q23 1 31 1H70L60 10H32Q29 10 27 12L16 23H46L72 1H82L96 23H111L123 11H94L87 1H125Q143 1 136 13L121 28Q116 33 108 33H87L74 12L50 33ZM134 1H176Q190 1 184 11L176 19Q173 22 161 22L166 25H171L199 1H210L231 33H215L201 12L176 33H155L136 17H162L170 10H142Z"></path></svg></a>
+<nav class="menu" id="menu" aria-label="Main"><a href="#duo">Duo racing</a><a href="#modes">Tracking</a><a href="#community">Community</a><a href="#training">Tools</a><a class="compact" href="#questions">Help</a><a class="compact" href="runner.html">Runner Studio <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></nav>
+<div class="entry"><a class="studio" href="runner.html">Runner Studio <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a><a class="cta small" href="#download">Get Cadra <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
+<button id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true"><use href="#menu"/></svg><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div></div></header>
+<main id="main"><section class="hero night">
+<div class="film"><img class="cover-photo" fetchpriority="high" src="neon/pace.webp" alt="A bearded runner in wraparound glasses with the road reflected in the lens"><img class="stride" src="neon/stride.webp" alt="A runner in white racing glasses looking to the left"><img class="smile" src="neon/tempo.webp" alt="A smiling runner in wraparound shades after his run"></div>
+<div class="wrap hflow">
+<div class="hero-copy">
+<div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span>Cadra Running</div>
+<div aria-live="polite">
+<h1>Race anyone.<br><em>Anywhere<span>.</span></em></h1>
+<p>Race a friend on the other side of town or the world. Run your own route and watch the gap change in real time.</p></div>
+<div class="actions"><a class="cta store" href="https://play.google.com/store/apps/details?id=com.velocitylive.myapp"><svg class="ico" aria-hidden="true"><use href="#shop"/></svg>Get it on Google Play</a><button class="watch" data-show="demo"><span><svg class="ico" aria-hidden="true"><use href="#play"/></svg></span>Play race demo</button></div>
+</div>
+<div class="reel"><div class="frames" aria-label="Featured stories"><button data-slide="0" aria-pressed="true">01 <b>Duo</b></button><button data-slide="1" aria-pressed="false">02 <b>Ghost</b></button><button data-slide="2" aria-pressed="false">03 <b>Clubs</b></button></div>
+<div class="filmNav"><button aria-label="Previous story" data-step="-1"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button><button aria-label="Next story" data-step="1"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+</div></section><section class="showcase " id="duo"><div class="wrap set" data-set="duo">
+<div class="sample"><svg class="lanes" viewBox="0 0 700 650" fill="none" aria-hidden="true"><path transform="translate(-90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(-18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(0 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/></svg><div class="shots"><figure ><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/command.webp" alt="Cadra Command with Duo and a 5K selected"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/start.webp" alt="Two matched runners ready for the countdown"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/live.webp" alt="5K race in progress with a 40 metre lead"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/result.webp" alt="Duo finish, comparing times and winning margin"></div></figure></div><span class="sample-note">App preview</span></div>
+<div class="features"><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Duo racing</div><h2>Two routes.<br>One clock.</h2><div class="options"><div class="feature">
+<button type="button" data-pick="0" aria-expanded="true" aria-controls="text-duo-0"><span>01</span>Send a race request<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-duo-0" ><p>Follow each other, open your friend’s profile and suggest a time. They can accept it or offer a better time. Running now? Search worldwide for someone with the same goal.</p></div></div><div class="feature">
+<button type="button" data-pick="1" aria-expanded="false" aria-controls="text-duo-1"><span>02</span>Choose the race<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-duo-1" hidden><p>Go from 1 km to a distance of your choice, or set a timer for 30, 60 or 90 minutes. Both phones need a GPS fix before the shared countdown begins.</p></div></div><div class="feature">
+<button type="button" data-pick="2" aria-expanded="false" aria-controls="text-duo-2"><span>03</span>Watch the gap<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-duo-2" hidden><p>You’ve run 2.41 km. They’ve run 2.37 km. That’s a 40 metre lead. Follow both paces and see which way the gap moves as you run.</p></div></div><div class="feature">
+<button type="button" data-pick="3" aria-expanded="false" aria-controls="text-duo-3"><span>04</span>Finish and go again<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-duo-3" hidden><p>First to the distance wins. For a timed race, the furthest runner wins. Check the result once both runs sync, then challenge the same runner to a rematch.</p></div></div></div><div class="after"><button class="watch" data-show="demo"><span><svg class="ico" aria-hidden="true"><use href="#play"/></svg></span>Play race demo</button><a class="inline" href="#race-card">Make a race card <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></div></section>
+<section class="showcase reverse" id="modes"><div class="wrap set" data-set="modes">
+<div class="sample"><svg class="lanes" viewBox="0 0 700 650" fill="none" aria-hidden="true"><path transform="translate(-90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(-18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(0 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/></svg><div class="shots"><figure ><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/solo.webp" alt="Solo run showing time, distance, pace and a GPS map"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/ghost.webp" alt="Ghost preview showing the distance and time of a past run"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/splits.webp" alt="A breakdown of the pace for each kilometre"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/stats.webp" alt="Personal records and calendar of active days"></div></figure></div><span class="sample-note">App preview</span></div>
+<div class="features"><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Solo &amp; Ghost</div><h2>Run your way.</h2><div class="options"><div class="feature">
+<button type="button" data-pick="0" aria-expanded="true" aria-controls="text-modes-0"><span>01</span>Track a run<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-modes-0" ><p>See time, distance, average pace and your GPS route as you move. Choose an easy run, build up the pace or work through intervals.</p></div></div><div class="feature">
+<button type="button" data-pick="1" aria-expanded="false" aria-controls="text-modes-1"><span>02</span>Race a Ghost<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-modes-1" hidden><p>Choose a saved run. Cadra compares your distance with where you were at the same point on the clock. Try beating last Sunday’s time on a different route.</p></div></div><div class="feature">
+<button type="button" data-pick="2" aria-expanded="false" aria-controls="text-modes-2"><span>03</span>Check every split<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-modes-2" hidden><p>See how long each kilometre took. Compare the first with the last to find out whether that early push cost you time.</p></div></div><div class="feature">
+<button type="button" data-pick="3" aria-expanded="false" aria-controls="text-modes-3"><span>04</span>Keep an activity log<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-modes-3" hidden><p>Look up saved runs, compare personal bests and check your training calendar. Review your route and export a GPX file from an eligible run.</p></div></div></div><a class="inline" href="#training">Calculate a target pace <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section class="showcase social" id="community"><div class="wrap set" data-set="community">
+<div class="sample"><img class="shoulder" loading="lazy" width="1254" height="1254" src="neon/over-shoulder.webp" alt="Over the shoulder of a runner wearing sunglasses and holding a phone in his right hand."><div class="shots"><figure ><div class="phone"><img width="630" height="1260" loading="eager" src="neon/feed.webp" alt="A Community post with pace, distance, route and photos"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="eager" src="neon/club.webp" alt="The club page with a Sunday run and an RSVP"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="eager" src="neon/communityrun.webp" alt="Bengaluru Community Run showing start time and available distances"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="eager" src="neon/runner.webp" alt="An example Cadra profile with follower counts and recent activities"></div></figure></div><span class="sample-note">App preview</span></div>
+<div class="features"><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Community</div><h2>Who’s running<br>tomorrow?</h2><div class="options"><div class="feature">
+<button type="button" data-pick="0" aria-expanded="true" aria-controls="text-community-0"><span>01</span>Posts and followers<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-community-0" ><p>Share a run with a note and up to six photos or videos. Include your route if you choose. Follow runners, comment on their activities and see who’s up for another lap.</p></div></div><div class="feature">
+<button type="button" data-pick="1" aria-expanded="false" aria-controls="text-community-1"><span>02</span>Run clubs<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-community-1" hidden><p>Search by city, club name or pace. Join a group, check the meeting point and RSVP for the next outing. Organising a run? Set up your club and list its events.</p></div></div><div class="feature">
+<button type="button" data-pick="2" aria-expanded="false" aria-controls="text-community-2"><span>03</span>Community Runs<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-community-2" hidden><p>Find a scheduled run in a participating city. Choose your distance, join the lobby and get GPS ready for the start. See where you placed in your distance group.</p></div></div><div class="feature">
+<button type="button" data-pick="3" aria-expanded="false" aria-controls="text-community-3"><span>04</span>Find a running partner<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-community-3" hidden><p>Open a profile to see shared activities, send a follow request or message a friend. Once you both follow each other, set up a Duo from their profile.</p></div></div></div><a class="inline" href="#club-tools">Explore club tools <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section class="showcase reverse ranking" id="rankings"><div class="wrap set" data-set="rankings">
+<div class="sample"><svg class="lanes" viewBox="0 0 700 650" fill="none" aria-hidden="true"><path transform="translate(-90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(-18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(0 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/></svg><div class="shots"><figure ><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/goals.webp" alt="Challenge progress in Community"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/ranks.webp" alt="Distance leaderboard and current position"></div></figure><figure hidden><div class="phone"><img width="630" height="1120" loading="lazy" src="neon/runner.webp" alt="Sample profile with total distance and personal bests"></div></figure></div><span class="sample-note">App preview</span></div>
+<div class="features"><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Challenges &amp; rankings</div><h2>A reason to<br>lace up.</h2><div class="options"><div class="feature">
+<button type="button" data-pick="0" aria-expanded="true" aria-controls="text-rankings-0"><span>01</span>Complete a challenge<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-rankings-0" ><p>Try a first 5K at any pace or run three times in seven days. Follow your progress and collect medals on your profile.</p></div></div><div class="feature">
+<button type="button" data-pick="1" aria-expanded="false" aria-controls="text-rankings-1"><span>02</span>Compare distances<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-rankings-1" hidden><p>Check how your distance stacks up against friends, your club or the world. Switch to a personal best, climb or run count to see a different leaderboard.</p></div></div><div class="feature">
+<button type="button" data-pick="2" aria-expanded="false" aria-controls="text-rankings-2"><span>03</span>Follow your progress<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+<div class="why" id="text-rankings-2" hidden><p>Open your profile for total distance, personal records, activity history and trophies. Review your head-to-head record with a rival in Duo history.</p></div></div></div><a class="inline" href="runner.html">Open Runner Studio <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div></div></section><section class="kit" id="training"><div class="wrap">
+<div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Interactive tools</div><h2>Try it here.</h2>
+<div class="kit-nav" role="group" aria-label="Choose a tool">
+<button data-tool="pace-desk" aria-pressed="true">Pace calculator</button><button data-tool="race-card" aria-pressed="false">Race card</button><button data-tool="splits" aria-pressed="false">Run analysis</button><button data-tool="sessions" aria-pressed="false">Run modes</button><button data-tool="club-tools" aria-pressed="false">Clubs &amp; leagues</button>
+</div>
+<div class="bench">
+<div id="pace-desk" class="workstation">
+<div><h3>What pace do I need?</h3><p>Choose your distance and finish time to find the pace you’d hold for each kilometre.</p><div class="pacer"><form class="pacer-form" id="pacer-form">
+          <label>Distance<select id="pacer-distance" name="distance"><option value="5">5 km</option><option value="10">10 km</option><option value="21.1">Half marathon</option></select></label>
+          <label>Finish time <span>(min)</span><input id="pacer-minutes" type="number" name="minutes" step="1" min="1" max="720" inputmode="numeric" value="25" required></label>
+        </form>
+        </div></div>
+<div class="calculator"><svg class="lanes" viewBox="0 0 700 650" fill="none" aria-hidden="true"><path transform="translate(-90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(-36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(-18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="#ff4459" stroke-width="2"/><path transform="translate(0 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(18 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(36 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(54 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(72 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/><path transform="translate(90 0)" d="M40 -120 C 50 265 644 325 660 800" stroke="currentColor" stroke-width="2"/></svg><div class="pace-result"><span class="eyeline" id="pace-label">Target average pace</span><output id="pacer-result" aria-labelledby="pace-label" for="pacer-distance pacer-minutes" aria-live="polite">5:00 <small>/km</small></output></div></div></div>
+<div id="race-card" class="workstation" hidden><div><h3>Invite a rival.</h3><p>Pick two cities, make a poster and share it with a friend. Send the actual race request from their profile in Cadra.</p><form id="card-form">
             <div class="card-fields"><label for="card-home">Your city<input id="card-home" type="text" maxlength="32" value="Bengaluru" required autocomplete="off" dir="auto"></label>
             <label for="card-away">Their city<input id="card-away" type="text" maxlength="32" value="London" required autocomplete="off" dir="auto"></label></div>
             <div class="card-choices"><fieldset><legend>Race distance</legend><div class="distance-choices">
@@ -87,96 +91,33 @@
               <label><input type="radio" name="card-distance" value="10K"><span>10K</span></label>
               <label><input type="radio" name="card-distance" value="HALF"><span>Half marathon</span></label>
             </div></fieldset>
-            <fieldset><legend>Poster colour</legend><div class="palette-choices">
-              <label><input type="radio" name="card-palette" value="lime" checked><span><i class="lime-chip"></i>Lime</span></label>
+            <fieldset><legend>Poster colour</legend><div class="palette-choices"><label><input type="radio" name="card-palette" value="cobalt" checked><span><i></i>Cobalt</span></label>
+              <label><input type="radio" name="card-palette" value="lime"><span><i class="lime-chip"></i>Lime</span></label>
               <label><input type="radio" name="card-palette" value="night"><span><i class="night-chip"></i>Night</span></label>
             </div></fieldset></div>
             <div class="card-actions"><button class="pill dark-pill" id="card-save" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download PNG</button>
-              <button type="button" id="card-share" class="card-share" hidden>Share poster <svg class="ui-icon"><use href="#north"/></svg></button>
+              <button type="button" id="card-share" class="card-share" hidden>Share poster <svg class="ui-icon"><use href="#up"/></svg></button>
             </div><p id="card-status" class="card-status" role="status"></p>
           </form>
-          <noscript><p>Enable JavaScript to design and save a race card.</p></noscript>
-        </div>
-        <figure class="poster-board">
+          </div><figure class="poster-board">
           <div class="poster-sheet"><canvas id="card-canvas" width="1080" height="1350" role="img" aria-label="Duo race invitation from Bengaluru to London, 5K">Duo race invitation, Bengaluru and London, 5K.</canvas></div>
           <figcaption>Poster preview <span>1080 × 1350 PNG</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="lab block" id="training" aria-labelledby="training-title"><div class="shell">
-      <div class="section-heading"><div><p class="eyeline"><span class="dash"></span> Training lab <span class="eyebreak">/</span> App preview</p><h2 id="training-title">Read your run<span>.</span></h2></div><p>The finish time tells one part of the story. Your splits show where you settled in and where you found another gear.</p></div>
-      <div class="lab-grid">
-        <div class="analysis-host"><cadra-analysis><p class="fallback">Sample 5K in 26:16. From kilometre one to five, the splits are 5:31, 5:19, 5:12, 5:13 and 5:00 per kilometre.</p></cadra-analysis></div>
-        <div class="lab-tools">
-          <h3>After the finish line</h3>
-          <details open><summary><svg class="ui-icon"><use href="#trend"/></svg>Run analysis</summary><p>Trace your pace by distance or time. Explore individual kilometres and overlay elevation when your GPS recording includes it.</p></details>
-          <details><summary><svg class="ui-icon"><use href="#split"/></svg>Race debrief</summary><p>Once both runners have synced, replay how the gap changed. Find the kilometre where you gained the most time and the moments the lead switched.</p></details>
-          <details><summary><svg class="ui-icon"><use href="#flag"/></svg>Race insights</summary><p>Compare two saved runs over the same distance. Look beyond the finish times to see which splits changed.</p></details>
-          <details><summary><svg class="ui-icon"><use href="#calendar"/></svg>Training calendar</summary><p>Build a four- to sixteen-week plan around your goal and available days. Move sessions when your week changes.</p></details>
-        </div>
-      </div>
-      <div class="pacer">
-        <div class="pacer-copy"><p class="eyeline">Target pacer</p><h3>Set a finish time.</h3><p>Try an even-pace target for your next race.</p></div>
-        <form class="pacer-form" id="pacer-form">
-          <label>Distance<select id="pacer-distance" name="distance"><option value="5">5 km</option><option value="10">10 km</option><option value="21.1">Half marathon</option></select></label>
-          <label>Finish time <span>(min)</span><input id="pacer-minutes" type="number" name="minutes" step="1" min="1" max="720" inputmode="numeric" value="25" required></label>
-        </form>
-        <div class="pace-result"><span class="eyeline" id="pace-label">Target average pace</span><output id="pacer-result" aria-labelledby="pace-label" for="pacer-distance pacer-minutes" aria-live="polite">5:00 <small>/km</small></output></div>
-      </div>
-    </div></section>
-
-    <section class="shell block clubs" id="clubs" aria-labelledby="club-title">
-      <div class="club-copy"><p class="eyeline"><span class="dash"></span> Clubs &amp; leagues</p><h2 id="club-title">Bring your<br>running crew<span>.</span></h2><p>Find a club in your city and join its roster. See who’s going to the next run, plan a club session, or invite your crew to a private league.</p>
-        <div class="club-switch" role="group" aria-label="Choose club preview"><button type="button" aria-pressed="true" data-club="schedule">Club organizer</button><button type="button" aria-pressed="false" data-club="league">Private leagues</button></div>
-        <p class="club-extra" id="club-info" aria-live="polite">Schedule recurring runs, set pace groups, take attendance and export a club report.</p>
-      </div>
-      <div class="club-art" id="club-board">
-        <div class="club-topline"><span>Club noticeboard</span><span>Example</span></div>
-        <div class="club-board-title"><span class="club-crest" aria-hidden="true">RC</span><div><span class="club-loc">Bengaluru</span><h3>Sunday Run Club</h3></div></div>
-        <div id="club-sample"><div class="notice-head"><span>Sunday social 10K</span><span>Pace groups</span></div><ol class="club-rows"><li><b>Conversational</b><span>6:30 /km</span></li><li><b>Steady</b><span>5:45 /km</span></li><li><b>Tempo</b><span>5:00 /km</span></li></ol></div>
-      </div>
-    </section>
-
-    <section class="questions" id="questions" aria-labelledby="faq-title"><div class="shell faq-grid">
-      <div><p class="eyeline"><span class="dash"></span> Runner support</p><h2 id="faq-title">Before you run<span>.</span></h2></div>
-      <div class="faq-items">
-        <details><summary>Can I see my runs on the website?</summary><p>Yes. <a href="runner.html">Sign in with your Cadra account</a> to open Runner Studio. Explore your runs and splits, find and follow other runners, and catch up with your clubs and training plan.</p></details>
-        <details><summary>How does worldwide matching work?</summary><p>Choose Duo and pick a distance or time limit. Cadra searches for another runner looking for that format. When you match, you start on a shared countdown. If nobody matches in the search window, try a ghost race.</p></details>
-        <details><summary>How does Cadra decide who wins?</summary><p>In a distance race, the first runner to cover the chosen distance wins. In a timed race, you compete to cover the most distance before the clock runs out. Both runners can follow the gap during the race.</p></details>
-        <details><summary>When can I join a community run?</summary><p>Check the community event in the app for your city’s scheduled local start. Join a distance division while the lobby is open, then see how your finish time compares with others in that division.</p></details>
-        <details><summary>Can I keep my route private?</summary><p>Ghost Mode hides your real-time map location from other runners. Your opponent can still see the distance, pace and gap they need to race. <a href="https://cadrarunning.com/privacy.html">Read the privacy policy</a>.</p></details>
-        <details><summary>Where can I try the new training tools?</summary><p>Run analysis, race debrief, target pacer, race insights, training calendar, private leagues and club organizer are available to testers in Cadra Preview with preview access enabled. Availability in the store version can differ.</p></details>
-      </div>
-    </div></section>
-
-    <section id="download" class="download" aria-labelledby="download-title"><div class="shell download-inner">
-      <div><p class="eyeline light-eye"><span class="speed-mark" aria-hidden="true"><i></i><i></i><i></i></span> Cadra for Android</p><h2 id="download-title">See you on the<br><em>start line.</em></h2><a class="pill accent" href="https://play.google.com/store/apps/details?id=com.velocitylive.myapp"><svg class="ui-icon"><use href="#playmark"/></svg>Download on Google Play</a></div>
-      <div class="finish-art" aria-hidden="true"><div class="finish-lines"></div><div class="panther"><img src="assets/cadra-icon.png" alt="" width="512" height="512" loading="lazy"></div></div>
-    </div>
-<aside class="shell iphone-release" aria-labelledby="iphone-release-title">
-  <div class="iphone-release__inner">
-    <div class="iphone-release__device" aria-hidden="true">
-      <span class="iphone-release__island"></span>
-      <span class="iphone-release__lanes"></span>
-    </div>
-    <div class="iphone-release__copy">
-      <p>Cadra for iPhone</p>
-      <h3 id="iphone-release-title">Coming soon to the App Store.</h3>
-    </div>
-  </div>
-</aside>
-    </section>
-  </main>
-  <footer class="foot"><div class="shell">
-    <div class="foot-main"><a href="#top" class="brand-link" aria-label="Cadra home"><span class="brand-word"><img src="assets/cadra-wordmark.png" alt="Cadra" width="2172" height="724" loading="lazy"></span></a><a class="contact" href="mailto:milindmylarappa@cadrarunning.com">milindmylarappa@cadrarunning.com <svg class="ui-icon"><use href="#north"/></svg></a><span class="made"><span class="india" aria-hidden="true"></span>Made in India</span></div>
-    <div class="foot-legal"><span>© Cadra Running</span><div><a href="runner.html">Runner dashboard</a><a id="messages-link" href="runner.html?view=messages">Runner messages</a><a href="#race-card">Race card maker</a><a href="https://cadrarunning.com/privacy.html">Privacy policy</a><a href="https://cadrarunning.com/delete-account.html">Account deletion</a><button type="button" id="request-open">Deletion request form</button><a href="#top">Back to top ↑</a></div></div>
-  </div></footer>
-
-  <dialog id="deletion" aria-labelledby="deletion-title"><form method="dialog" class="close-form"><button class="close-dialog" type="submit" aria-label="Close deletion request">×</button></form>
+        </figure></div>
+<div id="splits" class="workstation" hidden><div><h3>Where did you speed up?</h3><p>Select a kilometre to inspect the pace chart for this sample 5K. Compare the final split with the first.</p></div><cadra-analysis></cadra-analysis></div>
+<div id="sessions" hidden><cadra-modes></cadra-modes></div>
+<div id="club-tools" class="workstation" hidden><div><h3>Run together.</h3><p id="club-info">Set a club meeting time, arrange pace groups and take attendance. Here’s how a Sunday 10K could look.</p>
+<div class="club-switch"><button data-club="schedule" aria-pressed="true">Club organiser</button><button data-club="league" aria-pressed="false">Private league</button></div></div><div class="fixture"><small>Sunday Run Club &nbsp; / &nbsp; Example</small><div id="club-sample"><div class="notice-head">Sunday 10K</div>
+<ol class="club-rows"><li>Conversational <b>6:30 /km</b></li><li>Steady <b>5:45 /km</b></li><li>Tempo <b>4:50 /km</b></li></ol></div></div></div></div></div></section><section class="questions" id="questions"><div class="wrap answers"><div><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Runner support</div><h2>Questions?</h2><a class="inline" href="mailto:milindmylarappa@cadrarunning.com">Contact Cadra <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div><div>
+<details><summary>How do I invite a friend to race?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p>In Cadra, search for your friend. Once you follow each other, open their profile and send a race request. Agree on the format and time. Both runners need to open the race and get GPS ready.</p></details><details><summary>What if nobody is looking for my distance?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p>When a shorter match is offered, you decide whether to accept. You can also arrange a race with a friend, run Solo or race a saved effort as a Ghost.</p></details><details><summary>Can I keep my route private?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p>Check your profile and location settings before running. Ghost Mode hides your live location from other runners. Your rival still sees distance, pace and the gap. When posting, you decide whether to share the route. <a href="privacy.html">Read the privacy policy.</a></p></details><details><summary>Is a Community Run the same as a club run?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p>A club organiser can set a meeting point and take RSVPs. A Community Run has a shared start and results by distance for a participating city. Open Community in Cadra to see what’s scheduled near you.</p></details><details><summary>Can I use Cadra on my computer?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p><a href="runner.html">Sign in to Runner Studio</a> with your Cadra account to review synced runs and splits, follow runners or check messages. You record the run on your phone.</p></details><details><summary>Where can I get Cadra?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p><a href="https://play.google.com/store/apps/details?id=com.velocitylive.myapp">Get Cadra for Android on Google Play</a> where available. The iPhone version is in preparation. The previews use example runs. Some features depend on your version, location or membership.</p></details><details><summary>How can I get help with my account?<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary><p>Follow the password reset steps in <a href="runner.html">Runner Studio</a> or <a href="mailto:milindmylarappa@cadrarunning.com">email Cadra support</a>. You can also read the <a href="delete-account.html">account deletion instructions</a>.</p></details></div></div></section><section class="download" id="download"><div class="wrap"><div class="portrait"><img class="stride" src="neon/stride.webp" alt="A runner in white racing glasses looking to the left"></div><div class="final-action"><div class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Cadra Running</div><h2>See you on<br>the <em>start line.</em></h2>
+<a class="cta store" href="https://play.google.com/store/apps/details?id=com.velocitylive.myapp"><svg class="ico" aria-hidden="true"><use href="#shop"/></svg>Get it on Google Play</a><p id="iphone-release-title">iPhone version coming soon.</p></div></div></section></main>
+<footer><div class="wrap"><div class="footgrid"><div><a href="#top" aria-label="Cadra home" class="brand"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cadra" width="205" height="30.173160173160174" viewBox="0 0 231 34"><path fill="currentColor" d="M12 33C2 33-3 27 4 19L17 6Q23 1 31 1H70L60 10H32Q29 10 27 12L16 23H46L72 1H82L96 23H111L123 11H94L87 1H125Q143 1 136 13L121 28Q116 33 108 33H87L74 12L50 33ZM134 1H176Q190 1 184 11L176 19Q173 22 161 22L166 25H171L199 1H210L231 33H215L201 12L176 33H155L136 17H162L170 10H142Z"></path></svg></a><p>Made in India.</p></div><div><b>Run</b><a href="#duo">Duo racing</a><a href="#ghost">Ghost racing</a><a href="#community">Community</a><a href="#clubs">Clubs</a><a href="#rankings">Rankings</a></div>
+<div><b>Explore</b><a href="runner.html">Runner Studio</a><a id="messages-link" href="runner.html?view=messages">Messages</a><a href="#race-card">Race card maker</a><a href="#pace-desk">Pace calculator</a><a href="#questions">Help</a></div>
+<div><b>Support</b><a href="mailto:milindmylarappa@cadrarunning.com">Contact us</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Account deletion</a><button id="request-open">Deletion request form</button></div></div>
+<div class="final-line"><span>© Cadra Running</span><a href="#top">Back to top ↑</a></div></div></footer>
+<dialog id="demo" aria-label="Sample 5K race"><div class="demo-top"><span class="eyebrow"><span class="streak" aria-hidden="true"><i></i><i></i><i></i></span> Sample 5K race</span><button class="exit" aria-label="Close race demo"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></div><cadra-race></cadra-race></dialog>
+<dialog id="deletion" aria-labelledby="deletion-title"><form method="dialog" class="close-form"><button class="close-dialog" type="submit" aria-label="Close deletion request">×</button></form>
     <p class="eyeline"><span class="dash"></span> Account support</p><h2 id="deletion-title">Request account deletion.</h2><p>Enter your registered email to prepare a request. Send the draft from your email app so Cadra support can verify your account.</p>
     <form id="deletion-form"><label>Registered email<input name="email" type="email" autocomplete="email" required></label><button type="submit" class="pill dark-pill">Prepare email <svg class="ui-icon"><use href="#north"/></svg></button><div class="mail-result" role="status"></div></form>
     <a class="policy-link" href="https://cadrarunning.com/delete-account.html">Deletion process and retention details ↗</a>
   </dialog>
-</body>
-</html>
+</body></html>

@@ -1,20 +1,32 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101912">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111113">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://yljlzafmerojiipwbvhq.supabase.co; font-src 'self'; connect-src 'self' https://yljlzafmerojiipwbvhq.supabase.co wss://yljlzafmerojiipwbvhq.supabase.co; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Runner Studio · Cadra Running</title><link rel="icon" href="assets/cadra-icon.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="runner.css"><link rel="stylesheet" href="runner-people.css"><link rel="stylesheet" href="runner-social.css"><link rel="stylesheet" href="runner-club-verification.css"><link rel="stylesheet" href="runner-performance.css"><link rel="stylesheet" href="runner-studio.css"><link rel="stylesheet" href="runner-extras.css">
+<link rel="stylesheet" href="neon-pages.css">
 <script src="vendor/supabase-js.js" defer></script><script src="runner-auth.js" defer></script><script src="runner-data.js" defer></script><script src="runner-profile-cards.js" defer></script><script src="runner-people.js" defer></script><script src="runner-social-catalog.js" defer></script><script src="runner-club-verification.js" defer></script><script src="runner-social.js" defer></script><script src="runner-performance.js" defer></script><script src="runner-extras.js" defer></script><script src="runner-studio.js" defer></script><script src="runner.js" defer></script>
 </head><body class="runner-body"><a class="skip-link" href="#main">Skip to content</a>
-<header class="r-mast"><div class="r-shell"><a href="index.html" class="brand-link" aria-label="Cadra home"><span class="brand-word"><img src="assets/cadra-wordmark.png" alt="Cadra" width="2172" height="724"></span></a><span class="ds-brandtext">RUNNER STUDIO</span><a href="index.html" class="ds-site-link">Cadra Running ↗</a></div></header>
+<header class="r-mast">
+  <div class="r-shell">
+    <a href="index.html" class="brand-link" aria-label="Cadra home"><img class="neon-logo" src="neon/wordmark.svg" width="138" height="20" alt="Cadra"></a>
+    <span class="ds-brandtext">Runner Studio</span>
+    <a href="index.html" class="ds-site-link" aria-label="Cadra Running home"><span class="site-label">Cadra Running</span> <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
 <main id="main" class="r-shell">
 <p class="r-state" id="state" role="status"></p><noscript><p class="r-state">Enable JavaScript to sign in to Cadra.</p></noscript>
 <section id="welcome" class="r-welcome" aria-labelledby="welcome-title" hidden>
-<div class="r-cover"><p class="r-kicker">Cadra / Runner dashboard</p><h1 id="welcome-title">The runner’s<br><em>clubhouse.</em></h1><p>Find familiar names. Catch up with your club. Look back at the kilometres that got you here.</p><div class="ds-track-art" aria-hidden="true"></div><div class="r-emblem" aria-hidden="true"><img src="assets/cadra-icon.png" alt="" width="512" height="512"></div><div class="r-rule" aria-hidden="true"></div><div class="ds-cover-foot"><span>RUNNER STUDIO</span><span>CADRA / IND</span></div></div>
-<div class="r-form-card"><div id="signin-panel"><p class="r-kicker">Runner access</p><h2>Welcome back.</h2><p class="r-muted">Sign in with your Cadra app email and password.</p>
+<div class="r-cover">
+  <img src="neon/pace.webp" fetchpriority="high" alt="">
+  <h1 id="welcome-title">The runner’s<br><em>clubhouse<span>.</span></em></h1>
+  <p>Find familiar names. Catch up with your club. Look back at the kilometres that got you here.</p>
+</div>
+<div class="r-form-card"><div id="signin-panel"><h2>Welcome back.</h2><p class="r-muted">Sign in with your Cadra app email and password.</p>
 <form method="post" id="login-form"><label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
 <label for="login-password">Password</label><div class="r-password"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" id="show-password" aria-label="Show password" aria-pressed="false">Show</button></div>
-<p class="r-message" id="login-message" role="status"></p><button class="r-primary" type="submit">Sign in <span aria-hidden="true">↗</span></button></form>
-<button class="r-link" type="button" id="forgot">Forgot password?</button><details class="ds-tour"><summary>Preview the dashboard</summary><figure><a href="assets/studio-example.png" target="_blank" rel="noopener"><picture><source media="(max-width:600px)" srcset="assets/studio-example-mobile.png"><img loading="lazy" width="1440" height="1000" src="assets/studio-example.png" alt="Sample dashboard showing a weekly mileage chart, runner search and activity log"></picture></a><figcaption>Sample runner and activities. Sign in to see your own.</figcaption></figure></details></div>
+<p class="r-message" id="login-message" role="status"></p><button class="r-primary" type="submit">Sign in <svg class="ds-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></form>
+<button class="r-link" type="button" id="forgot">Forgot password?</button>
+<details class="ds-tour"><summary>Preview the dashboard</summary><figure><a href="neon/studio-example.png" target="_blank" rel="noopener"><picture><source media="(max-width:600px)" srcset="neon/studio-example-mobile.png" width="780" height="1798"><img loading="lazy" width="1440" height="1000" src="neon/studio-example.png" alt="Sample dashboard showing a weekly mileage chart, runner search and activity log"></picture></a><figcaption>Sample runner and activities. Sign in to see your own.</figcaption></figure></details></div>
 <div id="recover-panel" hidden><p class="r-kicker">Account recovery</p><h2 id="recover-title" tabindex="-1">Reset your password.</h2>
 <form method="post" id="reset-email-form"><p class="r-muted">Enter the email address on your Cadra account to request a reset code.</p><label for="reset-email">Email address</label><input id="reset-email" required type="email" autocomplete="email" autocapitalize="none" spellcheck="false"><button type="submit" class="r-primary">Send reset code</button></form>
 <form method="post" id="reset-code-form" hidden><p class="r-muted">If the address matches an account, look for a code from Cadra in your inbox or spam folder.</p><label for="reset-code">Code from your email</label><input id="reset-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" autocomplete="one-time-code" required><label for="new-password">New password</label><input id="new-password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><button type="submit" class="r-primary">Save new password</button><button type="button" class="r-link" id="restart-reset">Request another code</button></form>
