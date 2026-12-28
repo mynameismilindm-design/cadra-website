@@ -113,6 +113,7 @@ export async function render(ctx){
     race.description=value;parts[0].replaceWith(parts[0]=title(race.title||'Saved run',[day(race.started_at),value].filter(Boolean).join(' · ')));
     result.textContent='Activity note saved.';
   },result),result);
+  parts.splice(2,0,window.CadraSharing.controls(ctx,race));
   parts.push(block(edit));paint(ctx,...parts);
   try{const shoes=await shoePicker(ctx,race);if(ctx.active() && shoes)ctx.root.append(shoes);}catch{if(ctx.active())ctx.root.append(note('Shoe assignment is temporarily unavailable.'));}
 }

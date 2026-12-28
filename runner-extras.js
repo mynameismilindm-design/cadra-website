@@ -101,7 +101,8 @@
       const a=new URL(p.avatar_url);
       if(a.origin==='https://yljlzafmerojiipwbvhq.supabase.co' && /^\/storage\/v1\/object\/(public|sign)\/avatars\//.test(a.pathname)) {
         const img=el('img');img.alt='';img.referrerPolicy='no-referrer';img.hidden=true;
-        img.onload=()=>{img.hidden=false;};img.onerror=()=>img.remove();img.src=a.href;portrait.append(img);
+        img.onload=()=>{img.hidden=false;};img.onerror=()=>img.remove();portrait.append(img);
+        window.CadraSharing.signed(s,p.avatar_url).then(src=>{if(s.active())img.src=src;}).catch(()=>img.remove());
       }
     } catch { /* Initials also work without a profile photo. */ }
     const title=group('ex-identity',el('h2',null,name));
@@ -121,6 +122,7 @@
     const circle=panel('Your circle');
     circle.append(tools(s,[['Follow requests','Review incoming requests','people',{tab:'requests'}],['Sent requests','View pending follows','people',{tab:'sent'}],['Find runners','Search by name or username','people'],['Account settings','Privacy and preferences','settings']]));
     s.root.replaceChildren(hero,library,circle);
+    if(p.avatar_url)hero.after(window.CadraSharing.controls(s));
     if(p.username) {
       const share=btn('Share profile',async()=>{
         const url=new URL(location.pathname,location.origin);url.searchParams.set('runner',p.username);

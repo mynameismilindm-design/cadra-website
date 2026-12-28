@@ -3,7 +3,7 @@
   'use strict';
   const pageSize = 16;
   const cadraOrigin = 'https://yljlzafmerojiipwbvhq.supabase.co';
-  const protectedBuckets = new Set(['race-photos','activity-photos','profile-media','og-images']);
+  const protectedBuckets = new Set(['avatars','race-photos','activity-photos','profile-media','og-images']);
   const sections = {
     search: 'Find runners', followers: 'Followers', following: 'Following',
     requests: 'Requests', sent: 'Sent requests', blocked: 'Blocked'
@@ -119,7 +119,7 @@
         const match = url.origin === cadraOrigin && url.pathname.match(/^\/storage\/v1\/object\/(public|sign)\/([^/]+)\/(.+)$/);
         if (!match) return;
         img.referrerPolicy = 'no-referrer'; img.loading = 'lazy';
-        if (!protectedBuckets.has(match[2])) { img.src = url.href; return; }
+        if (!protectedBuckets.has(match[2])) return;
         client.storage.from(match[2]).createSignedUrl(decodeURIComponent(match[3]),120).then(({data,error}) => {
           if(active(current) && !error && data?.signedUrl && new URL(data.signedUrl).origin === cadraOrigin) img.src = data.signedUrl;
         }).catch(() => {});

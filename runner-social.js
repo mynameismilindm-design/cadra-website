@@ -186,7 +186,7 @@
     });};holder.append(toggle,form,note);parent.append(holder);
   }
   async function feed(s, host) {
-    const fields='id,user_id,action_type,highlight_value,badge_text,reactions_count,comments_count,race_id,created_at,races!community_feed_race_id_fkey(id,title,description,distance_km,duration_secs,pace_sec_per_km)';
+    const fields='id,user_id,action_type,highlight_value,badge_text,reactions_count,comments_count,race_id,created_at,races!community_feed_race_id_fkey(id,community_shared,title,description,distance_km,duration_secs,pace_sec_per_km)';
     const list=block('cs-feed'), heading=block('cs-heading',title('Community feed'),button('Find runners',()=>s.navigate('people'), 'cs-text'));
     const note=status();let offset=0;
     const more=button('Show earlier posts',()=>s.run(more,note,load));
@@ -195,7 +195,11 @@
       if(s.params.postId) query=query.eq('id',s.params.postId);
       const rows=await checked(window.CadraProfileCards.attach(s.client,await query.range(offset,offset+PAGE-1)));
       if(!s.live())return;
-      const posts=rows.filter(p=>p.profiles && (p.user_id===s.user.id || !(p.profiles.ghost_mode||p.profiles.private_profile||p.profiles.is_private)) && (!p.race_id || p.races));
+      // Only a returned, explicitly shared race passes the new server audience check.
+      // Non-race cards retain the earlier public-profile filter.
+      const posts=rows.filter(p=>p.profiles && (p.race_id ?
+        p.races?.id===p.race_id && p.races?.community_shared===true && (p.user_id===s.user.id || !p.profiles.ghost_mode) :
+        p.action_type!=='race_complete' && (p.user_id===s.user.id || !(p.profiles.ghost_mode||p.profiles.private_profile||p.profiles.is_private))));
       const likes=posts.length ? await checked(s.client.rpc('get_my_feed_likes',{p_feed_item_ids:posts.map(x=>x.id)})) : [];
       if(!s.live())return;
       const liked=new Set((likes||[]).map(x=>x.feed_item_id));
@@ -247,8 +251,11 @@
         extra.append(row);
       }
       const form=box('form','cs-composer'),body=input('Write a comment',500,true),send=formButton('Post comment'), feedback=status();body.required=true;
-      form.append(body,send,feedback);form.onsubmit=e=>{e.preventDefault();if(!body.value.trim())return;s.run(send,feedback,async()=>{
-        const result=await checked(s.client.rpc('add_feed_comment',{p_feed_item_id:item.id,p_body:body.value.trim()}));
+      const consent=window.CadraSharing.comment(s);
+      form.append(body,consent.label,send,feedback);form.onsubmit=e=>{e.preventDefault();if(!body.value.trim())return;s.run(send,feedback,async()=>{
+        const text=body.value.trim();
+        if(!await consent.authorize() || text!==body.value.trim()){feedback.textContent='Review your reply and sharing permission.';return;}
+        const result=await checked(s.client.rpc('add_feed_comment',{p_feed_item_id:item.id,p_body:text}));
         if(!s.live())return;body.value='';comments=result.count??comments+1;comment.textContent='Comments · '+comments;await showComments(true);
       });};extra.append(form);
     }
